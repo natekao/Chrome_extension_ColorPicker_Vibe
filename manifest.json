@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Color Picker - 顏色吸取器",
+  "version": "1.0",
+  "description": "從網頁中吸取任何顏色",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "icons": {
+    "128": "icons/icon.svg"
+  }
+}

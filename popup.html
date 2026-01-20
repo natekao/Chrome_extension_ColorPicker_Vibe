@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Picker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🎨</span>
+        <span class="logo-text">Color Picker</span>
+      </div>
+      <div class="header-actions">
+        <button id="pickColor" class="pick-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            <path d="M2 2l7.586 7.586"/>
+            <circle cx="11" cy="11" r="2"/>
+          </svg>
+          PICK COLOR
+        </button>
+      </div>
+    </header>
+
+    <!-- Color Picker Section -->
+    <section class="color-picker-section">
+      <h2><span class="section-icon">🎯</span> Color Picker</h2>
+
+      <!-- Hue Slider -->
+      <div class="hue-slider-container">
+        <div id="hueSlider" class="hue-slider">
+          <div id="hueHandle" class="hue-handle"></div>
+        </div>
+      </div>
+
+      <!-- Saturation/Brightness Picker -->
+      <div id="saturationPicker" class="saturation-picker">
+        <div id="saturationHandle" class="saturation-handle"></div>
+      </div>
+
+      <!-- Current Color Display -->
+      <div id="currentColorDisplay" class="current-color-display">
+        <span id="currentHexDisplay">#3B82F6</span>
+      </div>
+    </section>
+
+    <!-- Color Values Section -->
+    <section class="color-values-section">
+      <div class="color-row">
+        <label>HEX:</label>
+        <span id="hexValue" class="color-value">#3B82F6</span>
+        <button class="copy-btn" data-target="hexValue">📋</button>
+      </div>
+      <div class="color-row">
+        <label>RGB:</label>
+        <div class="rgb-inputs">
+          <input type="number" id="rValue" min="0" max="255" value="59">
+          <input type="number" id="gValue" min="0" max="255" value="130">
+          <input type="number" id="bValue" min="0" max="255" value="246">
+        </div>
+        <button class="copy-btn" data-target="rgbValue">📋</button>
+      </div>
+      <div class="color-row">
+        <label>HSL:</label>
+        <span id="hslValue" class="color-value">217°, 70%, 50%</span>
+        <button class="copy-btn" data-target="hslValue">📋</button>
+      </div>
+    </section>
+
+    <!-- Generate Palette Section -->
+    <section class="palette-section">
+      <h2><span class="section-icon">✨</span> Generate Palette</h2>
+      <div class="palette-preview">
+        <div id="palettePreviewColor" class="palette-preview-color"></div>
+      </div>
+      <div class="palette-buttons">
+        <button id="monochromaticBtn" class="palette-btn">Monochromatic</button>
+        <button id="complementaryBtn" class="palette-btn">Complementary</button>
+      </div>
+      <div id="paletteDisplay" class="palette-display hidden"></div>
+    </section>
+
+    <!-- Status Message -->
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
